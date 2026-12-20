@@ -56,4 +56,5 @@ Wünsche des Auftraggebers vom 2026-12-20:
 
 ## Offene Punkte
 
-1. Grundgerüst bauen (Docker Compose, Monorepo). Architektur in TECHNICAL.md, Abschnitt 2 festlegen.
+1. Admin-Verwaltung: Runde 5 der Fragen, CONCEPT.md, Abschnitt 11.
+2. Grundgerüst bauen (Docker Compose, Monorepo). Architektur in TECHNICAL.md, Abschnitt 2 festlegen.

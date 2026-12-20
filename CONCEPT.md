@@ -77,6 +77,7 @@ Aus den Antworten der Abschnitte 6 und 7 (Stand 2026-12-20):
 - Einsatz wird dem Fahrzeug zugewiesen. Die Einsatzkraft nimmt an oder lehnt ab.
 - Bei Ablehnen geht der Einsatz zurück an den Disponenten. Ist kein echter Disponent da, übernimmt ein NPC-Disponent.
 - Gibt es kein freies Fahrzeug oder lehnen alle ab, kommt der Einsatz in die Warteschlange. Nach 1 Stunde dort verfällt er, und die Bewertung der Wache sinkt.
+- Behandlung vor Ort (2026-12-20): Die Behandlung (Rettungsdienst) bzw. das Einsatzprotokoll (Feuerwehr, Polizei) kann der Spieler selbst durchführen oder die NPC-Besatzung automatisiert erledigen lassen. Der Spieler kann zusehen und jederzeit übernehmen. Das Protokoll öffnet an der Einsatzstelle (Status 4) und fließt in den Einsatzbericht ein.
 - Neue Einsätze entstehen alle paar Minuten, abhängig von der Zahl der Fahrzeuge. Takt und Raffung sind einstellbar. Startwert der Raffung: Fahrtzeit 5-fach schneller.
 - Wachen sind echte Standorte aus OpenStreetMap, die Fahrzeuge dazu sind erfunden.
 
@@ -247,3 +248,33 @@ Luftrettung, beantwortet am 2026-12-20: RTH und ITH, Station am Klinikum Osnabr�
 Beantwortet am 2026-12-20: Der Hubschrauber besteht aus Pilot, Notfallsanitäter und Notarzt (der Notarzt nur, wenn der Einsatz ihn braucht). Die Schulung Luftrettung reicht zum Besetzen. Pilot ist eine eigene Schulung.
 
 Beide Punkte beantwortet am 2026-12-20: Pilot erst nach Luftrettung, und der Pilot ist im Hubschrauber automatisch Fahrzeugführer. Die Luftrettung ist damit geklärt.
+
+## 11. Admin-Verwaltung (Vorschlag)
+
+Stand 2026-12-20, Entwurf nach Mockup. Der Admin-Bereich ist Teil des ersten Baus, weil Ränge, Schulungen und Tickets (Abschnitt 5) ohne ihn nicht vergeben und bearbeitet werden können.
+
+### Bereiche
+
+1. **Übersicht:** Spieler online, besetzte Fahrzeuge, offene Einsätze, Warteschlange, Systemstatus (KI-Modell, Routing, Datenbank, Simulation).
+2. **Nutzer und Charaktere:** Liste, Rang setzen, Schulungen vergeben, Charakter sperren und entsperren.
+3. **Tickets:** Support, Datenschutz und Fehler bearbeiten. Löschwunsch: Einsatzberichte bleiben, der Verfasser wird anonymisiert, Konto und Charakterdaten werden gelöscht.
+4. **Einsatzgenerator:** Takt, Zeitraffung, maximale offene Einsätze, KI-Modell, Testeinsatz.
+5. **Stammdaten:** Wachen, Fahrzeuge, Fahrzeugtypen, Besatzungsgrößen, Wachen-Bewertung.
+6. **Audit-Log:** Alle Aktionen von Spielern und Admins. Keine automatische Löschung, nur manuell durch einen Admin.
+
+### Offene Fragen, Runde 5
+
+Antworten bitte direkt unter die Frage, mit `>` davor.
+
+1. Wer ist Admin: der erste angelegte Konto, per Einstellung vergeben, oder fest in der Konfiguration? Gibt es mehrere Admins?
+>
+2. Soll es neben dem Admin eine zweite Rolle mit weniger Rechten geben (zum Beispiel Ausbilder, der nur Schulungen vergibt)?
+>
+3. Soll der Admin Einsätze live sehen und eingreifen können (Einsatz zuweisen, abbrechen, Fahrzeug zurückholen)? Das überschneidet sich mit dem späteren Disponenten.
+>
+4. Dürfen Admins Berichte und Protokolle ändern oder nur lesen?
+>
+5. Soll es eine Anmeldesperre mit Zwei-Faktor-Anmeldung für Admins geben?
+>
+6. Soll der Admin Einsatzkataloge pflegen können (Stichworte, Meldetexte, Vorgaben für die KI), oder erzeugt die KI alles frei?
+>
