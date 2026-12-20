@@ -8,7 +8,7 @@ Diese Datei gilt für jede KI, die an diesem Projekt weiterarbeitet (`CLAUDE.md`
 2. `git status -sb`, `git log --oneline -5` und `git branch -a` prüfen.
 3. Vor dem Abschluss einer Änderung: Tests laufen lassen und Doku mitpflegen. Ergebnisse ehrlich berichten.
 
-Kurzbeschreibung: noch offen (Auftraggeber hat das Projekt noch nicht beschrieben). Status: Projekt angelegt, nur Standard-Dateien.
+Kurzbeschreibung: Dispatch-System für simulierte Notrufe, die per KI zufällig erzeugt werden. Nutzer legen einen Charakter an (Einsatzkraft oder Disponent), zuerst nur Einsatzkraft. Plattform: Web-App, später Handy-App. Standort Osnabrück. Status: Konzept im Entwurf (Konzept bestätigt, Stack und Statuscodes bestätigt), noch kein Code (Details: CONCEPT.md).
 
 ## Arbeitsweise
 
@@ -42,13 +42,18 @@ Kurzbeschreibung: noch offen (Auftraggeber hat das Projekt noch nicht beschriebe
 
 ## Stack
 
-Noch nicht festgelegt.
+Bestätigt am 2026-12-20 (TECHNICAL.md, Abschnitt 1): TypeScript, Fastify, React mit Vite, PostgreSQL mit PostGIS, OSRM oder Valhalla, MapLibre, WebSocket, eigener llama.cpp-Container mit Gemma, Docker Compose. Handy-App später nativ.
 
 ## Anforderungen
 
-Noch keine. Wünsche des Auftraggebers hier mit Datum eintragen.
+Wünsche des Auftraggebers vom 2026-12-20:
+
+- Dispatch-System für Notrufe. Die Notrufe sind simuliert und werden per KI zufällig erzeugt.
+- Ein Nutzer legt einen Charakter an: Einsatzkraft oder Disponent. **Aktuell nur Einsatzkraft.**
+- Die Einsatzkraft wählt sich auf ein Fahrzeug ein. Einsätze werden dem Fahrzeug zugewiesen. Die Einsatzkraft nimmt an oder lehnt ab.
+- Entscheidungen aus den Fragenrunden (Konten, Charakter-Grenzen, Besatzung, Fahrzeugtypen, Warteschlange, Karriere und mehr): CONCEPT.md, Abschnitt 5.
+- Die Einsatzkraft setzt für das Fahrzeug einen Status mit **deutschen Codes** (zum Beispiel Status 6, nicht einsatzbereit). Die Liste ist bestätigt, siehe CONCEPT.md, Abschnitt 4.
 
 ## Offene Punkte
 
-1. Beschreibung und Ziel des Projekts.
-2. Technik-Stack.
+1. Grundgerüst bauen (Docker Compose, Monorepo). Architektur in TECHNICAL.md, Abschnitt 2 festlegen.
