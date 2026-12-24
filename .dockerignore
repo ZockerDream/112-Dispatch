@@ -1,0 +1,12 @@
+# Geheimnisse und lokale Konfiguration gehören nie ins Image
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+.git
+
+# Wird im Image neu erzeugt
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/*.log
