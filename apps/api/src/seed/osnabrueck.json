@@ -1,0 +1,93 @@
+{
+ "attribution": "© OpenStreetMap-Mitwirkende, Lizenz ODbL 1.0 (https://www.openstreetmap.org/copyright). Abgefragt am 2026-12-20 über die Overpass-API. Fahrzeuge sind erfunden.",
+ "stations": [
+  {
+   "osmId": "way/286631994",
+   "faction": "fw",
+   "kind": "wache",
+   "name": "Berufsfeuerwehr Osnabrück - Wache 1",
+   "lat": 52.282249,
+   "lng": 8.038381
+  },
+  {
+   "osmId": "way/469893844",
+   "faction": "fw",
+   "kind": "wache",
+   "name": "Berufsfeuerwehr Osnabrück - Wache 2",
+   "lat": 52.278525,
+   "lng": 8.110131
+  },
+  {
+   "osmId": "node/56978885",
+   "faction": "pol",
+   "kind": "wache",
+   "name": "Polizeiwache Kollegienwall",
+   "lat": 52.272587,
+   "lng": 8.052452
+  },
+  {
+   "osmId": "node/485177385",
+   "faction": "pol",
+   "kind": "wache",
+   "name": "Polizeistation Schinkel",
+   "lat": 52.282783,
+   "lng": 8.078374
+  },
+  {
+   "osmId": "node/1846951654",
+   "faction": "pol",
+   "kind": "wache",
+   "name": "Polizeistation Haste",
+   "lat": 52.306885,
+   "lng": 8.048442
+  },
+  {
+   "osmId": "node/8983632721",
+   "faction": "rd",
+   "kind": "wache",
+   "name": "ASB Rettungswache Osnabrück",
+   "lat": 52.267312,
+   "lng": 8.06154
+  },
+  {
+   "osmId": "node/8983630546",
+   "faction": "rd",
+   "kind": "wache",
+   "name": "Malteser Rettungswache Osnabrück",
+   "lat": 52.253483,
+   "lng": 8.047437
+  },
+  {
+   "osmId": "node/10760913748",
+   "faction": "rd",
+   "kind": "wache",
+   "name": "JUH Rettungswache Osnabrück",
+   "lat": 52.300803,
+   "lng": 8.012242
+  },
+  {
+   "osmId": "node/1075709572",
+   "faction": "rd",
+   "kind": "wache",
+   "name": "NEF-Wache MHO",
+   "lat": 52.270126,
+   "lng": 8.054968
+  },
+  {
+   "osmId": "way/440756508",
+   "faction": null,
+   "kind": "klinik",
+   "name": "Klinikum Osnabrück",
+   "lat": 52.278198,
+   "lng": 8.002508
+  },
+  {
+   "osmId": "way/35797343",
+   "faction": null,
+   "kind": "klinik",
+   "name": "Marienhospital Osnabrück",
+   "lat": 52.27023,
+   "lng": 8.053754
+  }
+ ]
+}

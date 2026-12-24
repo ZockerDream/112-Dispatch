@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - dispatch-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: { context: ., target: api }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      API_PORT: "3000"
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-336}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ADMIN_USERNAMES: ${ADMIN_USERNAMES:-}
+      TIME_COMPRESSION: ${TIME_COMPRESSION:-5}
+      GENERATOR_INTERVAL_SECONDS: ${GENERATOR_INTERVAL_SECONDS:-240}
+      MAX_OPEN_INCIDENTS: ${MAX_OPEN_INCIDENTS:-8}
+      QUEUE_TTL_MINUTES: ${QUEUE_TTL_MINUTES:-60}
+      NPC_STEP_SECONDS: ${NPC_STEP_SECONDS:-4}
+      LLM_URL: ${LLM_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-gemma-4-26b-a4b}
+      ROUTING_URL: ${ROUTING_URL:-}
+    ports: ["${API_HOST_PORT:-9210}:3000"]
+
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["${WEB_HOST_PORT:-9211}:80"]
+
+  # Optional: eigene KI. Modell-Datei liegt auf dem Host (LLM_MODEL_FILE), wird nicht heruntergeladen.
+  llm:
+    profiles: ["llm"]
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    command: ["-m", "/models/model.gguf", "--host", "0.0.0.0", "--port", "8080", "--alias", "${LLM_MODEL:-gemma-4-26b-a4b}"]
+    volumes:
+      - ${LLM_MODEL_FILE:-/dev/null}:/models/model.gguf:ro
+
+  # Optional: OSRM. Die Kartendaten für Osnabrück müssen vorher aufbereitet werden (noch nicht gebaut).
+  routing:
+    profiles: ["routing"]
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    restart: unless-stopped
+    command: ["osrm-routed", "--algorithm", "mld", "/data/osnabrueck.osrm"]
+    volumes:
+      - dispatch-osrm:/data
+
+volumes:
+  dispatch-db:
+  dispatch-osrm:

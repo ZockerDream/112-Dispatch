@@ -8,7 +8,7 @@ Diese Datei gilt für jede KI, die an diesem Projekt weiterarbeitet (`CLAUDE.md`
 2. `git status -sb`, `git log --oneline -5` und `git branch -a` prüfen.
 3. Vor dem Abschluss einer Änderung: Tests laufen lassen und Doku mitpflegen. Ergebnisse ehrlich berichten.
 
-Kurzbeschreibung: Dispatch-System für simulierte Notrufe, die per KI zufällig erzeugt werden. Nutzer legen einen Charakter an (Einsatzkraft oder Disponent), zuerst nur Einsatzkraft. Plattform: Web-App, später Handy-App. Standort Osnabrück. Status: Konzept im Entwurf (Konzept bestätigt, Stack und Statuscodes bestätigt), noch kein Code (Details: CONCEPT.md).
+Kurzbeschreibung: Dispatch-System für simulierte Notrufe, die per KI zufällig erzeugt werden. Nutzer legen einen Charakter an (Einsatzkraft oder Disponent), zuerst nur Einsatzkraft. Plattform: Web-App, später Handy-App. Standort Osnabrück. Status: Monorepo, API mit Simulation, DB, Docker Compose und React-Weboberfläche stehen. Weboberfläche am 2026-12-24 im Browser getestet (Details: CONCEPT.md, TECHNICAL.md).
 
 ## Arbeitsweise
 
@@ -54,7 +54,24 @@ Wünsche des Auftraggebers vom 2026-12-20:
 - Entscheidungen aus den Fragenrunden (Konten, Charakter-Grenzen, Besatzung, Fahrzeugtypen, Warteschlange, Karriere und mehr): CONCEPT.md, Abschnitt 5.
 - Die Einsatzkraft setzt für das Fahrzeug einen Status mit **deutschen Codes** (zum Beispiel Status 6, nicht einsatzbereit). Die Liste ist bestätigt, siehe CONCEPT.md, Abschnitt 4.
 
+## Testen
+
+- `npx -y pnpm@12.30.1 -r build` und `-r typecheck` vor dem Abschluss.
+- Tests: `packages/shared` (29), `apps/web` (2), `apps/api/tests/flow.test.ts` (8 DB-Tests, nur mit `TEST_DATABASE_URL`). Befehle und Wegwerf-DB in README.md.
+- Nicht getestet: LLM und OSRM gegen echte Dienste.
+
 ## Offene Punkte
 
-1. Admin-Verwaltung: Runde 5 der Fragen, CONCEPT.md, Abschnitt 11.
-2. Grundgerüst bauen (Docker Compose, Monorepo). Architektur in TECHNICAL.md, Abschnitt 2 festlegen.
+1. Admin-Rollen: Runde 5 der Fragen, CONCEPT.md, Abschnitt 11.
+2. Disponent-Rolle umsetzen (aktuell 501 bei `characters`).
+3. Modell und OSRM bereitstellen: llama.cpp-Modelldatei, OSRM-Kartendaten für Osnabrück aufbereiten, dann gegen echte Dienste testen.
+4. PostGIS-Geometrie nutzen (Positionen liegen noch als lat/lng vor).
+5. Passwort-Reset.
+6. NPC-only-Fahrzeuge bekommen keine Einsätze.
+7. Befunde aus dem Browser-Test (2026-12-24, nur Rettungsdienst):
+   - Aussteigen wird schon bei nur angebotenem Einsatz abgelehnt (mit CONCEPT.md abgleichen).
+   - `no_change`, `level_too_low` ohne deutschen Text; rohe Bezeichner wie `fahrzeugfuehrer`, `massnahme`.
+   - Charakter-ID für den Admin nirgends sichtbar.
+   - Handy-Ansicht gedrängt; Ansicht springt nach Neuladen auf „Charaktere“; „Gefahr: keine bekannt“ erscheint rot.
+   - Sitzung läuft ab oder Fenster wird geschlossen: Der Platz bleibt belegt (nur „Abmelden“ gibt ihn frei).
+8. Karte nur mit Internet (OSM-Kacheln). Rechtsbasis der OSM-Kachel-Nutzungsrichtlinie für Produktivbetrieb klären.

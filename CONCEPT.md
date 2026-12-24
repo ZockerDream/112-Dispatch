@@ -75,6 +75,7 @@ Aus den Antworten der Abschnitte 6 und 7 (Stand 2026-12-20):
 
 **Einsätze**
 - Einsatz wird dem Fahrzeug zugewiesen. Die Einsatzkraft nimmt an oder lehnt ab.
+- Abmelden (umgesetzt 2026-12-24 als Vorschlag, noch nicht bestätigt): Der Platz wird frei. Meldet sich der Fahrzeugführer ab, geht sein Einsatz zurück in die Warteschlange und das Fahrzeug steht wieder auf der Wache.
 - Bei Ablehnen geht der Einsatz zurück an den Disponenten. Ist kein echter Disponent da, übernimmt ein NPC-Disponent.
 - Gibt es kein freies Fahrzeug oder lehnen alle ab, kommt der Einsatz in die Warteschlange. Nach 1 Stunde dort verfällt er, und die Bewertung der Wache sinkt.
 - Behandlung vor Ort (2026-12-20): Die Behandlung (Rettungsdienst) bzw. das Einsatzprotokoll (Feuerwehr, Polizei) kann der Spieler selbst durchführen oder die NPC-Besatzung automatisiert erledigen lassen. Der Spieler kann zusehen und jederzeit übernehmen. Das Protokoll öffnet an der Einsatzstelle (Status 4) und fließt in den Einsatzbericht ein.
